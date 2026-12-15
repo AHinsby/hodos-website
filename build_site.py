@@ -27,10 +27,12 @@ COURSES = {
     "familie-survival-1": {
         "title": "Familie Survival 1 — Bål, lejr og retning",
         "audience": "For familier · Niveau 1",
-        "summary": "Et praktisk friluftsforløb, hvor familien lærer at tænde bål, lave enkel mad, bygge en lejrbase og finde vej sammen.",
+        "summary": "Et praktisk friluftsforløb, hvor familien sætter lejr, tænder bål, finder vej og lærer at læse vind, vejr og vand på tur.",
         "experience": "For begyndere og nysgerrige familier",
-        "intro": "I arbejder med de færdigheder, der gør en dag eller aften ude mere overskuelig: varme, mad, læ, retning og samarbejde. Kurset foregår i naturen og tager udgangspunkt i enkle opgaver, som børn og voksne løser sammen.",
-        "outcomes": ["vælge og indrette en enkel lejrbase", "tænde og slukke bål på egnede bålpladser", "lave et enkelt måltid over bål", "finde vej på en kort rute med kort og kompas"],
+        "intro": "I arbejder med de færdigheder, der gør en dag eller aften ude mere overskuelig: en enkel lejrbase, varme, vand, retning og samarbejde. Kurset foregår i naturen og tager udgangspunkt i rolige, konkrete opgaver, som børn og voksne løser sammen.",
+        "outcomes": ["vælge og indrette en enkel lejrbase med blik for læ, underlag og fælles opgaver", "tænde, holde og slukke et grundlæggende bål på en egnet bålplads", "finde vej på en kort rute med kort, kompas og enkle pejlemærker", "vurdere vind, vejr og en enkel plan B", "planlægge vand til turen og forstå, at filtrering alene ikke nødvendigvis gør vand drikkeligt", "forstå fælders principper gennem en ufarlig, ikke-aktiv model — uden fangst af dyr"],
+        "topics": [("Sæt lejr", "I vælger en enkel lejrbase og fordeler de opgaver, der gør det rart og overskueligt at være ude sammen."), ("Bål fra bunden", "I arbejder med brændsel, optænding, sikkerhed og slukning på en egnet bålplads."), ("Find retningen", "I bruger kort, kompas og tydelige pejlemærker på en kort, overskuelig rute."), ("Vind, vejr og plan B", "I ser på læ, lag, tidspunkt og de små ændringer, der kan gøre en tur bedre."), ("Vand på tur", "I taler om vandplan, opbevaring og grundprincipper for kogning og filtrering. Filtrering alene gør ikke nødvendigvis vand drikkeligt; vandbehandling afhænger af vandkilde, udstyr og forhold."), ("Fælder som princip", "I laver kun en ufarlig, ikke-aktiv demonstrationsmodel. Kurset omfatter ikke fangst, lokkemad eller brug af fælder til at skaffe mad.")],
+        "boundary": "Vi fanger ikke dyr og underviser ikke i at skaffe mad med fælder. Fælder indgår alene som en ufarlig modeløvelse om konstruktion, etik og ansvar.",
         "for_whom": "Familier, der vil have et roligt og praktisk udgangspunkt for mere friluftsliv sammen.",
     },
     "familie-survival-2": {
@@ -206,8 +208,13 @@ def courses() -> str:
 def course_page(slug: str, data: dict) -> str:
     body = page_intro(data["audience"], data["title"], data["summary"])
     outcomes = "".join(f"<li>{item}</li>" for item in data["outcomes"])
-    body += f'''<section class="section"><div class="shell course-layout"><article><h2>Om forløbet</h2><p>{data["intro"]}</p><h2>Det lærer I</h2><ul class="check-list">{outcomes}</ul><h2>Hvem er det for?</h2><p>{data["for_whom"]}</p></article><aside class="course-facts"><dl><div><dt>Spor</dt><dd>{data["audience"]}</dd></div><div><dt>Erfaring</dt><dd>{data["experience"]}</dd></div><div><dt>Fokus</dt><dd>Praktiske færdigheder ude</dd></div></dl></aside></div></section>
-<section class="section section-tint"><div class="shell narrow"><p class="eyebrow">Næste skridt</p><h2>Byg videre i dit eget tempo.</h2><p>Start med det, du vil kunne nu, og brug erfaringerne på jeres egne ture.</p><div class="hero-actions"><a class="button" href="../">Se alle forløb <span aria-hidden="true">→</span></a><a class="text-link" href="../../saadan-fungerer-det/">Se læringsvejen <span aria-hidden="true">→</span></a></div></div></section>'''
+    topics = "".join(f'<article class="content-card"><h3>{heading}</h3><p>{description}</p></article>' for heading, description in data.get("topics", []))
+    boundary = f'<section class="section section-tint"><div class="shell narrow"><p class="eyebrow">Rammer</p><h2>Det gør vi ikke</h2><p>{data["boundary"]}</p></div></section>' if data.get("boundary") else ""
+    body += f'''<section class="section"><div class="shell course-layout"><article><h2>Om forløbet</h2><p>{data["intro"]}</p><h2>Det lærer I</h2><ul class="check-list">{outcomes}</ul><h2>Hvem er det for?</h2><p>{data["for_whom"]}</p></article><aside class="course-facts"><dl><div><dt>Spor</dt><dd>{data["audience"]}</dd></div><div><dt>Erfaring</dt><dd>{data["experience"]}</dd></div><div><dt>Fokus</dt><dd>Praktiske færdigheder ude</dd></div></dl></aside></div></section>'''
+    if topics:
+        body += f'<section class="section"><div class="shell"><div class="section-heading"><p class="eyebrow">Indhold</p><h2>Det arbejder familien med</h2></div><div class="card-grid three">{topics}</div></div></section>'
+    body += boundary
+    body += '''\n<section class="section section-tint"><div class="shell narrow"><p class="eyebrow">Næste skridt</p><h2>Byg videre i dit eget tempo.</h2><p>Start med det, du vil kunne nu, og brug erfaringerne på jeres egne ture.</p><div class="hero-actions"><a class="button" href="../">Se alle forløb <span aria-hidden="true">→</span></a><a class="text-link" href="../../saadan-fungerer-det/">Se læringsvejen <span aria-hidden="true">→</span></a></div></div></section>'''
     return layout(f"kurser/{slug}", data["title"], data["summary"], body)
 
 
