@@ -2,10 +2,12 @@
 """Generate the static UdeKlar MVP website from one reviewed source file."""
 from pathlib import Path
 from html import escape
+from urllib.parse import quote
 
 ROOT = Path(__file__).parent
 ASSETS = ROOT / "assets"
 SITE_NAME = "UdeKlar"  # Keep the working name centralised for a future rename.
+BOOKING_EMAIL = "alexander.hinsby@gmail.com"  # Temporary booking inbox supplied by the owner.
 IMAGE_DIMENSIONS = {
     "home-family-trail.webp": (1536, 1024),
     "family-explorer-path.webp": (960, 1200),
@@ -33,6 +35,7 @@ COURSES = {
         "outcomes": ["vælge og indrette en enkel lejrbase med blik for læ, underlag og fælles opgaver", "tænde, holde og slukke et grundlæggende bål på en egnet bålplads", "finde vej på en kort rute med kort, kompas og enkle pejlemærker", "vurdere vind, vejr og en enkel plan B", "planlægge vand til turen og forstå, at filtrering alene ikke nødvendigvis gør vand drikkeligt", "forstå fælders principper gennem en ufarlig, ikke-aktiv model — uden fangst af dyr"],
         "topics": [("Sæt lejr", "I vælger en enkel lejrbase og fordeler de opgaver, der gør det rart og overskueligt at være ude sammen."), ("Bål fra bunden", "I arbejder med brændsel, optænding, sikkerhed og slukning på en egnet bålplads."), ("Find retningen", "I bruger kort, kompas og tydelige pejlemærker på en kort, overskuelig rute."), ("Vind, vejr og plan B", "I ser på læ, lag, tidspunkt og de små ændringer, der kan gøre en tur bedre."), ("Vand på tur", "I taler om vandplan, opbevaring og grundprincipper for kogning og filtrering. Filtrering alene gør ikke nødvendigvis vand drikkeligt; vandbehandling afhænger af vandkilde, udstyr og forhold."), ("Fælder som princip", "I laver kun en ufarlig, ikke-aktiv demonstrationsmodel. Kurset omfatter ikke fangst, lokkemad eller brug af fælder til at skaffe mad.")],
         "boundary": "Vi fanger ikke dyr og underviser ikke i at skaffe mad med fælder. Fælder indgår alene som en ufarlig modeløvelse om konstruktion, etik og ansvar.",
+        "booking": {"price": "2.995 kr. pr. familie", "price_note": "For op til 2 voksne og 2 børn. Weekendforløb med overnatning ude.", "dates": ["20.–21. marts 2027", "17.–18. april 2027", "22.–23. maj 2027", "19.–20. juni 2027", "17.–18. juli 2027", "21.–22. august 2027", "18.–19. september 2027"]},
         "for_whom": "Familier, der vil have et roligt og praktisk udgangspunkt for mere friluftsliv sammen.",
     },
     "familie-survival-2": {
@@ -42,6 +45,7 @@ COURSES = {
         "experience": "For familier med lyst til at bygge videre",
         "intro": "Her bruger familien sine grundfærdigheder i mere skiftende forhold. I arbejder med læ, lys, rutevalg, varme og fælles beslutninger, når der opstår et behov for en plan B.",
         "outcomes": ["vurdere lejrplads, vind og læ", "bruge lys og varme med omtanke", "tilpasse rute og tidspunkt, når forholdene ændrer sig", "fordele roller og holde overblik som familie"],
+        "booking": {"price": "3.295 kr. pr. familie", "price_note": "For op til 2 voksne og 2 børn. Weekendforløb med overnatning ude.", "dates": ["16.–17. oktober 2027", "13.–14. november 2027"]},
         "for_whom": "Familier, der vil øve sig i at tage rolige, praktiske beslutninger ude.",
     },
     "familie-survival-3": {
@@ -51,6 +55,7 @@ COURSES = {
         "experience": "For familier, der vil samle færdighederne i praksis",
         "intro": "Familien gennemfører en overskuelig tur med tid til at planlægge, etablere en lejr, lave mad og bruge kortet undervejs. Fokus er på fælles ansvar, ro og erfaringer, I kan tage med på egne ture.",
         "outcomes": ["pakke og planlægge en enkel tur sammen", "lave lejr og måltider ude", "finde vej på en overskuelig rute", "evaluere turen og bruge erfaringerne næste gang"],
+        "booking": {"price": "3.695 kr. pr. familie", "price_note": "For op til 2 voksne og 2 børn. Ét døgn ude med overnatning.", "dates": ["5.–6. juni 2027", "28.–29. august 2027"]},
         "for_whom": "Familier, der ønsker en større fælles outdoor-oplevelse.",
     },
     "outdoor-survival-1": {
@@ -60,6 +65,7 @@ COURSES = {
         "experience": "Ingen tidligere erfaring nødvendig",
         "intro": "Du bygger et praktisk fundament til ture i naturen. Vi arbejder med enkle, brugbare færdigheder og gode beslutninger, så du kan blive mere selvstændig, når ruten, vejret eller tiden ændrer sig.",
         "outcomes": ["etablere en enkel lejrbase", "lave enkel mad over bål", "bruge kort og kompas til rutevalg", "lave en realistisk plan B for en tur"],
+        "booking": {"price": "1.995 kr. pr. person", "price_note": "Weekendforløb med overnatning ude.", "dates": ["10.–11. april 2027", "11.–12. september 2027"]},
         "for_whom": "Voksne, der vil opbygge konkrete outdoor-færdigheder i et begyndervenligt tempo.",
     },
     "outdoor-survival-2": {
@@ -69,6 +75,7 @@ COURSES = {
         "experience": "For voksne, der vil bygge videre på grundfærdighederne",
         "intro": "I arbejder med varme, læ, lys, tempo og opmærksomhed i mere krævende forhold. I øver en rolig, praktisk håndtering af at blive våd og kold: komme ud af kulden, skifte til tørt, begrænse yderligere varmetab og træffe den rigtige beslutning i tide.",
         "outcomes": ["vurdere kulde, vind, mørke og vand i forhold til turens plan", "etablere læ, tørre lag og varme efter at være blevet våd", "prioritere energi, pauser og udstyr", "genkende faresignaler og søge hjælp, når situationen kræver det"],
+        "booking": {"price": "2.495 kr. pr. person", "price_note": "Weekendforløb med overnatning ude.", "dates": ["27.–28. november 2027"]},
         "for_whom": "Voksne, der vil have mere ro og handlekraft på ture i køligere, mørkere eller mere skiftende forhold.",
     },
 }
@@ -106,7 +113,7 @@ def footer(slug: str) -> str:
   <div class="shell footer-grid">
     <div><a class="wordmark" href="{prefix}">{SITE_NAME}</a><p>Praktiske færdigheder. Sikkerhed. Eventyr.</p></div>
     <div><h2>Find vej</h2><a href="{prefix}familier/">For familier</a><a href="{prefix}voksne/">For voksne</a><a href="{prefix}kurser/">Forløb</a></div>
-    <div><h2>Praktisk</h2><a href="{prefix}saadan-fungerer-det/">Læringsvejen</a><a href="{prefix}praktisk/">Praktisk</a></div>
+    <div><h2>Praktisk</h2><a href="{prefix}saadan-fungerer-det/">Læringsvejen</a><a href="{prefix}praktisk/">Praktisk</a><a href="{prefix}kontakt/">Kontakt & booking</a></div>
   </div>
   <div class="shell footer-note">UdeKlar — praktiske færdigheder til et liv mere ude.</div>
 </footer>'''
@@ -158,6 +165,18 @@ def card(title: str, text: str, href: str, label: str = "Læs mere", status: str
     return f'<article class="content-card"><h3>{title}</h3>{status_html}<p>{text}</p><a class="text-link" href="{href}">{label} <span aria-hidden="true">→</span></a></article>'
 
 
+def booking_mailto(course_title: str, date_label: str) -> str:
+    subject = quote(f"Bookingforespørgsel: {course_title} — {date_label}")
+    body = quote(f"Hej UdeKlar,\n\nJeg vil gerne anmode om en plads på {course_title}.\nDato: {date_label}\n\nNavn:\nAntal voksne:\nAntal børn:\nTelefonnummer:\n\nVenlig hilsen")
+    return f"mailto:{BOOKING_EMAIL}?subject={subject}&body={body}"
+
+
+def booking_panel(data: dict) -> str:
+    booking = data["booking"]
+    date_items = "".join(f'<li><strong>{date_label}</strong><a class="button button-small" href="{booking_mailto(data["title"], date_label)}">Anmod om plads <span aria-hidden="true">→</span></a></li>' for date_label in booking["dates"])
+    return f'''<section class="section booking-section"><div class="shell"><div class="section-heading"><p class="eyebrow">Datoer og booking</p><h2>Vælg et weekendforløb.</h2><p><strong>{booking["price"]}</strong><br>{booking["price_note"]}</p></div><div class="booking-layout"><ol class="booking-dates">{date_items}</ol><aside class="booking-note"><h3>Sådan booker du</h3><p>Klik på den ønskede dato og send bookingforespørgslen fra din e-mailapp. Mødested annonceres efter booking.</p><p>En plads er først reserveret, når UdeKlar har bekræftet den pr. e-mail.</p></aside></div></div></section>'''
+
+
 def page_intro(eyebrow: str, title: str, intro: str) -> str:
     return f'<section class="page-intro"><div class="shell narrow"><p class="eyebrow">{eyebrow}</p><h1>{title}</h1><p class="hero-lead">{intro}</p></div></section>'
 
@@ -198,11 +217,11 @@ def method() -> str:
 
 
 def courses() -> str:
-    cards = "".join(f'''<article class="course-card" data-audience="{"familier" if "familier" in data["audience"].lower() else "voksne"}"><p class="card-kicker">{data["audience"]}</p><h2>{data["title"]}</h2><p>{data["summary"]}</p><dl><div><dt>Erfaring</dt><dd>{data["experience"]}</dd></div></dl><a class="text-link" href="{slug}/">Se forløbet <span aria-hidden="true">→</span></a></article>''' for slug, data in COURSES.items())
-    body = page_intro("Forløb", "Praktiske færdigheder til et liv mere ude.", "UdeKlar’ forløb samler bål, lejr, mad, navigation og plan B i konkrete outdoor-oplevelser for familier og voksne.")
+    cards = "".join(f'''<article class="course-card" data-audience="{"familier" if "familier" in data["audience"].lower() else "voksne"}"><p class="card-kicker">{data["audience"]}</p><h2>{data["title"]}</h2><p>{data["summary"]}</p><dl><div><dt>Erfaring</dt><dd>{data["experience"]}</dd></div><div><dt>Pris</dt><dd>{data["booking"]["price"]}</dd></div></dl><a class="text-link" href="{slug}/">Se datoer og booking <span aria-hidden="true">→</span></a></article>''' for slug, data in COURSES.items())
+    body = page_intro("Forløb", "Praktiske færdigheder til et liv mere ude.", "Vælg et forløb, se datoerne og anmod om en plads på den weekend, der passer jer.")
     body += f'''<section class="section"><div class="shell"><div class="filter-bar" aria-label="Filtrér kurser"><button class="filter-button is-active" type="button" data-filter="alle" aria-pressed="true">Alle</button><button class="filter-button" type="button" data-filter="familier" aria-pressed="false">For familier</button><button class="filter-button" type="button" data-filter="voksne" aria-pressed="false">For voksne</button></div><div class="course-grid" data-course-grid>{cards}</div><p class="filter-empty" data-filter-empty hidden>Der er ingen forløb i denne kategori.</p></div></section>
-<section class="section section-tint"><div class="shell narrow"><p class="eyebrow">Ærlig status</p><h2>Færdigheder, I kan tage med jer.</h2><p>Hvert forløb handler om at gøre noget konkret: finde vej, skabe varme, lave mad, bygge lejr og vælge en god vej videre.</p></div></section>'''
-    return layout("kurser", "Kurser", "Forløb i friluftsliv, navigation og turplanlægning for familier og voksne.", body)
+<section class="section section-tint"><div class="shell narrow"><p class="eyebrow">Booking</p><h2>Find en dato, der passer.</h2><p>Alle datoer er weekendforløb. Mødested annonceres efter booking, og en plads er først reserveret, når den er bekræftet pr. e-mail.</p></div></section>'''
+    return layout("kurser", "Kurser", "Weekendforløb i friluftsliv, navigation og turplanlægning for familier og voksne.", body)
 
 
 def course_page(slug: str, data: dict) -> str:
@@ -214,6 +233,7 @@ def course_page(slug: str, data: dict) -> str:
     if topics:
         body += f'<section class="section"><div class="shell"><div class="section-heading"><p class="eyebrow">Indhold</p><h2>Det arbejder familien med</h2></div><div class="card-grid three">{topics}</div></div></section>'
     body += boundary
+    body += booking_panel(data)
     body += '''\n<section class="section section-tint"><div class="shell narrow"><p class="eyebrow">Næste skridt</p><h2>Byg videre i dit eget tempo.</h2><p>Start med det, du vil kunne nu, og brug erfaringerne på jeres egne ture.</p><div class="hero-actions"><a class="button" href="../">Se alle forløb <span aria-hidden="true">→</span></a><a class="text-link" href="../../saadan-fungerer-det/">Se læringsvejen <span aria-hidden="true">→</span></a></div></div></section>'''
     return layout(f"kurser/{slug}", data["title"], data["summary"], body)
 
@@ -222,13 +242,14 @@ def about() -> str:
     body = page_intro("Om UdeKlar", "Faglighed, der kan bruges i virkeligheden.", "UdeKlar kombinerer friluftsliv og praktisk undervisning med fokus på sikkerhed, ansvar og gode beslutninger.")
     body += '''<section class="image-break"><div class="shell">''' + visual("om-udeklar", "about-navigation-still-life.webp", "Kort og kompas ved en skovsti", "wide-image") + '''</div></section>
 <section class="section"><div class="shell split"><div><p class="eyebrow">Vores formål</p><h2>Fra tilskuer til mere selvstændig.</h2></div><div><p>Naturen er et læringsrum. UdeKlar er ikke bygget som passiv underholdning eller som en samling opmøde-badges. Målet er, at deltagere kan bruge det, de lærer, på egne ture.</p><p>Undervisningen er civil, jordnær og tilrettelagt, så flere kan være med. Vi arbejder med praktiske opgaver i kontrollerede rammer og med refleksion bagefter.</p></div></div></section>
+<section class="section"><div class="shell split"><div><p class="eyebrow">Bag UdeKlar</p><h2>Bygget af Alexander Hinsby.</h2></div><div><p>UdeKlar er skabt af Alexander Hinsby og er under opbygning som et sted for familier og voksne, der vil lære konkrete outdoor-færdigheder i rolige, praktiske rammer.</p><p>Ambitionen er enkel: Flere skal kunne tage mere selvstændigt på tur — med bedre forberedelse, mere ro og gode valg undervejs.</p></div></div></section>
 <section class="section section-tint"><div class="shell card-grid three"><article class="content-card"><h2>Praktiske færdigheder</h2><p>Du øver dig i virkeligheden og ikke kun i teorien.</p></article><article class="content-card"><h2>God dømmekraft</h2><p>Du lærer at vurdere muligheder, usikkerhed og grænser.</p></article><article class="content-card"><h2>Større selvstændighed</h2><p>Målet er, at du kan planlægge og gennemføre egne eventyr.</p></article></div></section>
 <section class="section"><div class="shell narrow"><p class="eyebrow">Status</p><h2>Et projekt under opbygning.</h2><p>UdeKlar er for mennesker, der vil lære bål, lejr, mad og navigation gennem praktiske opgaver ude i naturen.</p></div></section>'''
     return layout("om-udeklar", "Om UdeKlar", "Om UdeKlar’ formål, metode og tilgang til læring i naturen.", body)
 
 
 def practical() -> str:
-    faq = [("Kan man være nybegynder?", "Ja. UdeKlar-forløbene starter med grundfærdigheder og et tempo, hvor alle kan være med."), ("Hvad med vejr og aflysning?", "I lærer at planlægge, vurdere forholdene og vælge en god plan B på turen."), ("Hvad skal man have med?", "Du får en konkret pakkeliste, så udstyret passer til aktiviteten og årstiden."), ("Kan børn deltage uden voksne?", "Begynderforløb for familier er fælles aktiviteter med deltagende forældre eller værger. Det er ikke et børnepasningstilbud."), ("Er der booking eller betaling?", "UdeKlar’ forløb handler om praktisk læring ude — bål, lejr, mad, navigation og plan B.")]
+    faq = [("Kan man være nybegynder?", "Ja. UdeKlar-forløbene starter med grundfærdigheder og et tempo, hvor alle kan være med."), ("Hvad med vejr og aflysning?", "I lærer at planlægge, vurdere forholdene og vælge en god plan B på turen."), ("Hvad skal man have med?", "Du får en konkret pakkeliste, så udstyret passer til aktiviteten og årstiden."), ("Kan børn deltage uden voksne?", "Begynderforløb for familier er fælles aktiviteter med deltagende forældre eller værger. Det er ikke et børnepasningstilbud."), ("Er der booking eller betaling?", "Ja. Vælg en dato på det enkelte forløb og send en bookingforespørgsel fra din e-mailapp. En plads er først reserveret, når UdeKlar har bekræftet den pr. e-mail. Betalingsoplysninger sendes sammen med bekræftelsen.")]
     faq_html = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faq)
     body = page_intro("Praktisk", "Det skal være let at vide, hvad du går ind til.", "Her finder du svar på de vigtigste spørgsmål om UdeKlar’ outdoor-forløb.")
     body += f'<section class="section"><div class="shell narrow"><div class="faq">{faq_html}</div></div></section>'
@@ -236,9 +257,9 @@ def practical() -> str:
 
 
 def contact() -> str:
-    body = page_intro("Kontakt", "Har du spørgsmål – eller vil du samle din egen gruppe?", "UdeKlar’ kontaktvej er under etablering. Vi offentliggør først en formular eller e-mailadresse, når modtagelse, databehandling og svarproces er testet.")
-    body += '''<section class="section"><div class="shell narrow notice"><h2>Kontaktmulighed kommer, når den virker.</h2><p>En offentlig kontaktformular skal kunne modtage henvendelser sikkert, vise en korrekt bekræftelse og have en tydelig databeskyttelsesramme. Derfor vises den ikke som aktiv endnu.</p><p>Indtil da kan du læse om kursusidéerne, metoden og de praktiske principper.</p><div class="hero-actions"><a class="button" href="../kurser/">Se kurser <span aria-hidden="true">→</span></a><a class="text-link" href="../praktisk/">Læs praktisk information <span aria-hidden="true">→</span></a></div></div></section>'''
-    return layout("kontakt", "Kontakt", "Kontakt og praktiske henvendelser til UdeKlar.", body)
+    body = page_intro("Kontakt", "Spørgsmål eller bookingforespørgsel?", "Skriv til UdeKlar, hvis du vil høre mere om et forløb eller anmode om en plads på en konkret dato.")
+    body += f'''<section class="section"><div class="shell narrow notice"><h2>Kontakt UdeKlar</h2><p>Til booking: vælg først en dato på det enkelte forløb. Har du et spørgsmål, kan du skrive direkte til <a href="mailto:{BOOKING_EMAIL}">{BOOKING_EMAIL}</a>.</p><p>En plads er først reserveret, når den er bekræftet pr. e-mail.</p><div class="hero-actions"><a class="button" href="../kurser/">Se datoer og booking <span aria-hidden="true">→</span></a><a class="text-link" href="../praktisk/">Læs praktisk information <span aria-hidden="true">→</span></a></div></div></section>'''
+    return layout("kontakt", "Kontakt", "Kontakt og bookingforespørgsler til UdeKlar.", body)
 
 
 PAGES = {
@@ -249,6 +270,7 @@ PAGES = {
     "kurser/index.html": courses(),
     "om-udeklar/index.html": about(),
     "praktisk/index.html": practical(),
+    "kontakt/index.html": contact(),
 }
 for slug, data in COURSES.items():
     PAGES[f"kurser/{slug}/index.html"] = course_page(slug, data)
