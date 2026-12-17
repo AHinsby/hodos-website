@@ -130,7 +130,7 @@ def layout(slug: str, title: str, description: str, body: str) -> str:
   <meta name="description" content="{escape(description)}">
   <meta name="theme-color" content="#1b3025">
   <link rel="canonical" href="{canonical}">
-  <link rel="stylesheet" href="{prefix}assets/site.css">
+  <link rel="stylesheet" href="{prefix}assets/site.css?v=card-contrast-1">
   <script defer src="{prefix}assets/site.js"></script>
   <title>{escape(title)} | {SITE_NAME}</title>
 </head>
