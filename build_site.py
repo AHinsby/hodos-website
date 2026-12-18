@@ -36,7 +36,7 @@ COURSES = {
         "outcomes": ["finde den rigtige lejrplads og bygge en base med læ, underlag og fælles opgaver", "rejse et shelter eller tarp med få, stærke knob", "pakke som et hold og klæde sig til vejr, aktivitet og en nat ude", "tænde, styre og slukke et trygt bål, der giver varme og samler lejren", "lave enkel mad og varme drikke over åben ild", "finde vej med kort, kompas og tydelige pejlemærker", "læse vind og vejr — og vælge en ny plan, når forholdene ændrer sig", "lære at finde og rense vand i naturen — og vide, hvornår vand stadig ikke er sikkert at drikke", "bygge en fældemodel og forstå, hvordan fangst uden våben fungerer — med fokus på etik, ansvar og naturens grænser"],
         "topics": [("Sæt lejr", "I finder den rigtige plads, bygger jeres base og fordeler opgaverne, så lejren fungerer som et hold."), ("Shelter, snor og knob", "I rejser et enkelt tarp eller shelter og øver få stærke knob, der kan bruges til lejr og udstyr."), ("Pakning og lag", "I lærer at pakke som et hold og bruge tøj, rygsæk og enkelt udstyr, så turen kan fungere i skiftende vejr."), ("Bål og enkel mad", "I tænder, styrer og slukker et bål og bruger det til enkel mad og varme drikke."), ("Find retningen", "I tager kort, kompas og tydelige pejlemærker i brug, når I skal finde vej på en overskuelig rute."), ("Vind, vejr og plan B", "I læser vind og vejr og øver jer i at vælge en ny plan, når naturen ændrer spillereglerne."), ("Vand i naturen", "I lærer at finde, indsamle og rense vand i naturen — og hvornår vand stadig ikke er sikkert at drikke. Vandbehandling afhænger altid af vandkilde, udstyr og forhold."), ("Fælder og overlevelse", "I bygger en ikke-aktiv fældemodel og undersøger, hvordan fangst uden våben historisk har fungeret. Kurset omfatter ikke aktiv fangst af dyr.")],
         "boundary": "Vi fanger ikke dyr og underviser ikke i at skaffe mad med fælder. Fælder indgår alene som en ufarlig modeløvelse om konstruktion, etik og ansvar.",
-        "booking": {"price": "2.995 kr. pr. familie", "price_note": "For op til 2 voksne og 2 børn. Weekendforløb med overnatning ude.", "dates": ["20.–21. marts 2027", "17.–18. april 2027", "22.–23. maj 2027", "19.–20. juni 2027", "17.–18. juli 2027", "21.–22. august 2027", "18.–19. september 2027"]},
+        "booking": {"price": "1.995 kr. pr. familie", "price_note": "For op til 2 voksne og 2 børn. Weekendforløb med overnatning ude. Udstyr er inkluderet; I medbringer tøj til vejret og en rygsæk.", "dates": ["20.–21. marts 2027", "17.–18. april 2027", "22.–23. maj 2027", "19.–20. juni 2027", "17.–18. juli 2027", "21.–22. august 2027", "18.–19. september 2027"]},
         "for_whom": "Familier, der vil have et roligt og praktisk udgangspunkt for mere friluftsliv sammen.",
     },
     "familie-survival-2": {
@@ -46,7 +46,7 @@ COURSES = {
         "experience": "For familier med lyst til at bygge videre",
         "intro": "Her bruger familien sine grundfærdigheder i mere skiftende forhold. I arbejder med læ, lys, rutevalg, varme og fælles beslutninger, når der opstår et behov for en plan B.",
         "outcomes": ["vurdere lejrplads, vind og læ", "bruge lys og varme med omtanke", "tilpasse rute og tidspunkt, når forholdene ændrer sig", "fordele roller og holde overblik som familie"],
-        "booking": {"price": "3.295 kr. pr. familie", "price_note": "For op til 2 voksne og 2 børn. Weekendforløb med overnatning ude.", "dates": ["16.–17. oktober 2027", "13.–14. november 2027"]},
+        "booking": {"price": "2.295 kr. pr. familie", "price_note": "For op til 2 voksne og 2 børn. Weekendforløb med overnatning ude. Udstyr er inkluderet; I medbringer tøj til vejret og en rygsæk.", "dates": ["16.–17. oktober 2027", "13.–14. november 2027"]},
         "for_whom": "Familier, der vil øve sig i at tage rolige, praktiske beslutninger ude.",
     },
     "familie-survival-3": {
@@ -56,7 +56,7 @@ COURSES = {
         "experience": "For familier, der vil samle færdighederne i praksis",
         "intro": "Familien gennemfører en overskuelig tur med tid til at planlægge, etablere en lejr, lave mad og bruge kortet undervejs. Fokus er på fælles ansvar, ro og erfaringer, I kan tage med på egne ture.",
         "outcomes": ["pakke og planlægge en enkel tur sammen", "lave lejr og måltider ude", "finde vej på en overskuelig rute", "evaluere turen og bruge erfaringerne næste gang"],
-        "booking": {"price": "3.695 kr. pr. familie", "price_note": "For op til 2 voksne og 2 børn. Ét døgn ude med overnatning.", "dates": ["5.–6. juni 2027", "28.–29. august 2027"]},
+        "booking": {"price": "2.595 kr. pr. familie", "price_note": "For op til 2 voksne og 2 børn. Ét døgn ude med overnatning. Udstyr er inkluderet; I medbringer tøj til vejret og en rygsæk.", "dates": ["5.–6. juni 2027", "28.–29. august 2027"]},
         "for_whom": "Familier, der ønsker en større fælles outdoor-oplevelse.",
     },
     "outdoor-survival-1": {
@@ -68,7 +68,7 @@ COURSES = {
         "image": ("expedition-map-reading.webp", "En voksen med kort og rygsæk ved en dansk kyststi"),
         "outcomes": ["vælge lejrplads og etablere en enkel lejrbase med læ og orden", "sætte tarp eller shelter op med brugbare knob og snor", "bruge kniv og sav roligt og ansvarligt til enkle lejr- og brændeopgaver", "tænde, styre og slukke et bål til varme og enkel mad", "planlægge, opbevare og behandle vand med forståelse for filtreringens begrænsninger", "pakke tøj og udstyr funktionelt efter tur, vejr og aktivitet", "bruge kort, kompas, pejlemærker og enkle retninger til rutevalg", "lave en realistisk plan B, kontaktplan og beslutning, hvis forholdene ændrer sig"],
         "topics": [("Lejrplads og shelter", "Du vælger en egnet lejrplads og sætter et enkelt tarp eller shelter op med blik for vind, underlag og funktion."), ("Knob og feltreparationer", "Du øver få knob, der virker i praksis, og ser på enkle løsninger, når snor eller udstyr skal justeres eller repareres."), ("Kniv, sav og brændsel", "Du arbejder med sikker og ansvarlig brug af grundlæggende værktøj samt med at klargøre brændsel til et kontrolleret bål."), ("Bål og enkel mad", "Du bygger, styrer og slukker et bål og bruger det til enkel mad og varme drikke."), ("Vand på tur", "Du planlægger vand, opbevaring og behandling. Filtrering alene gør ikke nødvendigvis vand drikkeligt; vandbehandling afhænger af vandkilde, udstyr og forhold."), ("Pakning og lag", "Du sammensætter et enkelt, brugbart system for tøj, rygsæk og udstyr — uden at gøre turen afhængig af unødigt meget grej."), ("Navigation i praksis", "Du bruger kort, kompas, afstand og pejlemærker til at planlægge og gennemføre en overskuelig rute."), ("Plan B og beslutninger", "Du arbejder med at vurdere vejr, tid, energi og alternativer, så en ændret plan bliver en god beslutning — ikke et nederlag.")],
-        "booking": {"price": "1.995 kr. pr. person", "price_note": "Weekendforløb med overnatning ude.", "dates": ["10.–11. april 2027", "11.–12. september 2027"]},
+        "booking": {"price": "1.095 kr. pr. person", "price_note": "Weekendforløb med overnatning ude. Udstyr er inkluderet; du medbringer tøj til vejret og en rygsæk.", "dates": ["10.–11. april 2027", "11.–12. september 2027"]},
         "for_whom": "Voksne, der vil opbygge et konkret og brugbart outdoor-fundament i et begyndervenligt tempo.",
     },
     "outdoor-survival-2": {
@@ -78,7 +78,7 @@ COURSES = {
         "experience": "For voksne, der vil bygge videre på grundfærdighederne",
         "intro": "I arbejder med varme, læ, lys, tempo og opmærksomhed i mere krævende forhold. I øver en rolig, praktisk håndtering af at blive våd og kold: komme ud af kulden, skifte til tørt, begrænse yderligere varmetab og træffe den rigtige beslutning i tide.",
         "outcomes": ["vurdere kulde, vind, mørke og vand i forhold til turens plan", "etablere læ, tørre lag og varme efter at være blevet våd", "prioritere energi, pauser og udstyr", "genkende faresignaler og søge hjælp, når situationen kræver det"],
-        "booking": {"price": "2.495 kr. pr. person", "price_note": "Weekendforløb med overnatning ude.", "dates": ["27.–28. november 2027"]},
+        "booking": {"price": "1.495 kr. pr. person", "price_note": "Weekendforløb med overnatning ude. Udstyr er inkluderet; du medbringer tøj til vejret og en rygsæk.", "dates": ["27.–28. november 2027"]},
         "for_whom": "Voksne, der vil have mere ro og handlekraft på ture i køligere, mørkere eller mere skiftende forhold.",
     },
 }
